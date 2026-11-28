@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My First Online Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f6;--card:#fff;--ink:#14213d;--muted:#5b6b82;--accent:#2d4bff;--line:#d5dde8}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1522;--card:#17213a;--ink:#eef2f9;--muted:#9fb0c9;--accent:#7f95ff;--line:#2a3857}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.5}
+header,main,footer{max-width:960px;margin:0 auto;padding:0 20px}
+header{padding-top:48px;padding-bottom:24px}
+h1{font-size:clamp(2.2rem,8vw,4rem);line-height:1.05;margin:0 0 12px;font-weight:800;letter-spacing:-.03em}
+header p{color:var(--muted);max-width:52ch;margin:0}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}
+.filters button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 16px;border-radius:999px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px;padding-bottom:40px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.item img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--line)}
+.body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.body h2{font-size:1.15rem;margin:0}
+.body p{margin:0;color:var(--muted);font-size:.95rem;flex:1}
+.price{font-weight:600}
+.buy{display:inline-block;margin-top:10px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px;text-align:center}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+footer{color:var(--muted);font-size:.85rem;padding-bottom:40px}
+</style>
+</head>
+<body>
+<header>
+  <h1>My First Online Store</h1>
+  <p>Products I like and recommend. Tap a product to see it on the seller's site.</p>
+</header>
+<main>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+</main>
+<footer>
+  <p><strong>Disclosure:</strong> Some links on this page are affiliate links. If you buy through them, I may earn a small commission at no extra cost to you.</p>
+</footer>
+<script>
+const products = [
+  { name: "Product one", desc: "A short sentence on why you like it.", price: "$19", category: "Home",
+    img: "https://placehold.co/600x450?text=Product+1", link: "https://example.com/your-affiliate-link-1" },
+  { name: "Product two", desc: "A short sentence on why you like it.", price: "$29", category: "Tech",
+    img: "https://placehold.co/600x450?text=Product+2", link: "https://example.com/your-affiliate-link-2" },
+  { name: "Product three", desc: "A short sentence on why you like it.", price: "$15", category: "Home",
+    img: "https://placehold.co/600x450?text=Product+3", link: "https://example.com/your-affiliate-link-3" },
+  { name: "Product four", desc: "A short sentence on why you like it.", price: "$49", category: "Tech",
+    img: "https://placehold.co/600x450?text=Product+4", link: "https://example.com/your-affiliate-link-4" }
+];
+const grid = document.getElementById("grid");
+const filters = document.getElementById("filters");
+const cats = ["All", ...new Set(products.map(p => p.category))];
+let current = "All";
+function render() {
+  filters.innerHTML = "";
+  cats.forEach(c => {
+    const b = document.createElement("button");
+    b.textContent = c;
+    b.setAttribute("aria-pressed", c === current);
+    b.onclick = () => { current = c; render(); };
+    filters.appendChild(b);
+  });
+  grid.innerHTML = "";
+  products.filter(p => current === "All" || p.category === current).forEach(p => {
+    const el = document.createElement("article");
+    el.className = "item";
+    el.innerHTML = '<img loading="lazy" alt="" src="' + p.img + '"><div class="body"><h2></h2><p></p><span class="price"></span><a class="buy" target="_blank" rel="sponsored noopener">View product</a></div>';
+    el.querySelector("h2").textContent = p.name;
+    el.querySelector("p").textContent = p.desc;
+    el.querySelector(".price").textContent = p.price;
+    el.querySelector(".buy").href = p.link;
+    el.querySelector("img").alt = p.name;
+    grid.appendChild(el);
+  });
+}
+render();
+</script>
+</body>
+</html>
